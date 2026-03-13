@@ -1,0 +1,454 @@
+
+/* ESTILO GENERAL */
+
+body{
+
+margin:0;
+font-family:Bookman Old Style, Helvetica, sans-serif;
+
+background:#111;
+color:white;
+
+}
+
+
+/* MENU HAMBURGUESA */
+
+#menu-toggle{
+
+position:fixed !important;
+
+bottom:20px !important;
+right:20px !important;
+
+left:auto !important;
+top:auto !important;
+
+width:65px;
+height:65px;
+
+background:black;
+color:white;
+
+border:none;
+
+font-size:30px;
+
+border-radius:50%;
+
+cursor:pointer;
+
+z-index:999999;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+box-shadow:0 0 15px rgba(0,0,0,0.6);
+
+transition:all 0.3s ease;
+
+/* animacion constante */
+
+animation:flotarMenu 3s infinite;
+
+}
+
+
+/* HOVER MENU */
+
+#menu-toggle:hover{
+
+transform:scale(1.2) rotate(20deg);
+
+box-shadow:0 0 20px white;
+
+background:#222;
+
+}
+
+
+/* ANIMACION FLOTANTE MENU */
+
+@keyframes flotarMenu{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+
+/* MENU DESPLEGABLE */
+
+#menu{
+
+position:fixed;
+
+bottom:100px;
+right:20px;
+
+background:black;
+
+padding:15px;
+
+border-radius:10px;
+
+display:none;
+
+flex-direction:column;
+
+z-index:999998;
+
+animation:menuAbrir 0.4s;
+
+}
+
+
+#menu.active{
+
+display:flex;
+
+}
+
+
+#menu a{
+
+color:white;
+text-decoration:none;
+
+padding:8px;
+
+}
+
+
+#menu a:hover{
+
+background:#333;
+
+border-radius:5px;
+
+}
+
+
+/* ANIMACION MENU */
+
+@keyframes menuAbrir{
+
+0%{
+
+transform:scale(0.5);
+opacity:0;
+
+}
+
+100%{
+
+transform:scale(1);
+opacity:1;
+
+}
+
+}
+
+
+
+/* SLIDER */
+
+.slider{
+
+position:relative;
+
+height:400px;
+
+overflow:hidden;
+
+}
+
+
+.slide{
+
+display:none;
+
+}
+
+
+.slide img{
+
+width:100%;
+
+height:400px;
+
+object-fit:cover;
+
+}
+
+
+.slide.active{
+
+display:block;
+
+}
+
+
+/* BOTONES SLIDER */
+
+.prev,.next{
+
+position:absolute;
+
+top:50%;
+
+transform:translateY(-50%);
+
+font-size:35px;
+
+background:rgba(0,0,0,0.6);
+
+color:white;
+
+border:none;
+
+cursor:pointer;
+
+padding:10px;
+
+}
+
+
+.prev{
+
+left:10px;
+
+}
+
+
+.next{
+
+right:10px;
+
+}
+
+
+
+/* GALERIA */
+
+.galeria{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+gap:15px;
+
+padding:20px;
+
+}
+
+
+.galeria img{
+
+width:100%;
+
+border-radius:10px;
+
+transition:0.4s;
+
+}
+
+
+.galeria img:hover{
+
+transform:scale(1.1);
+
+}
+
+
+
+/* REDES SOCIALES */
+
+.redes{
+
+position:fixed;
+
+top:50%;
+
+right:20px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+z-index:9999;
+
+}
+
+
+/* BOTONES REDES */
+
+.redes a{
+
+background:black;
+
+color:white;
+
+padding:15px;
+
+border-radius:50%;
+
+font-size:22px;
+
+text-align:center;
+
+transition:all 0.3s ease;
+
+animation:flotarRedes 3s infinite;
+
+}
+
+
+/* HOVER REDES */
+
+.redes a:hover{
+
+transform:scale(1.25) rotate(10deg);
+
+box-shadow:0 0 15px #fff;
+
+background:#222;
+
+}
+
+
+/* COLORES REDES */
+
+.redes a:nth-child(1):hover{
+
+background:#1877f2;
+
+}
+
+
+.redes a:nth-child(2):hover{
+
+background:#e1306c;
+
+}
+
+
+.redes a:nth-child(3):hover{
+
+background:#ff0000;
+
+}
+
+
+.redes a:nth-child(4):hover{
+
+background:#25d366;
+
+}
+
+
+/* ANIMACION REDES */
+
+@keyframes flotarRedes{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+/* TITULOS */
+
+h1{
+
+text-align:center;
+
+margin-top:20px;
+
+}
+
+
+
+/* CONTENIDO */
+
+.contenido{
+
+padding:40px;
+
+text-align:center;
+
+}
+
+footer{
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    background-color: #111;
+    color: white;
+    font-size: 14px;
+}
+
+footer hr{
+    border: none;
+    height: 1px;
+    background-color: #444;
+    margin-bottom: 10px;
+}
+  
+@media (max-width:768px){
+
+.slider{
+
+height:250px;
+
+}
+
+.redes{
+
+right:10px;
+
+}
+
+#menu{
+
+right:10px;
+
+}
+
+#menu-toggle{
+
+width:55px;
+height:55px;
+
+font-size:24px;
+
+}
+
+.galeria{
+
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+
+}
+
+}
